@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101114"
+    android:fitsSystemWindows="true">
+
+    <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitCenter" android:contentDescription="Captured photo or video" />
+    <View android:id="@+id/touch" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <VideoView android:id="@+id/video" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:layout_gravity="center" android:visibility="gone" />
+    <ImageButton android:id="@+id/play" android:layout_width="72dp" android:layout_height="72dp"
+        android:layout_gravity="center" android:background="@drawable/circle_dark" android:src="@drawable/ic_play"
+        android:contentDescription="Play video" android:visibility="gone" />
+
+    <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="64dp"
+        android:background="#99000000" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="20dp">
+        <ImageButton android:id="@+id/back" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_back"
+            android:contentDescription="Back to camera" />
+        <TextView android:id="@+id/title" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="8dp" android:textColor="#FFFFFF" android:textSize="17sp" />
+        <TextView android:id="@+id/position" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#B3FFFFFF" android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/bottomBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:background="#99000000" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/share" android:layout_width="0dp" android:layout_height="72dp"
+            android:layout_weight="1" android:gravity="center" android:orientation="vertical"
+            android:clickable="true" android:focusable="true" android:background="?android:attr/selectableItemBackground">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_share"
+                android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="Share" android:textColor="#FFFFFF" android:textSize="13sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/delete" android:layout_width="0dp" android:layout_height="72dp"
+            android:layout_weight="1" android:gravity="center" android:orientation="vertical"
+            android:clickable="true" android:focusable="true" android:background="?android:attr/selectableItemBackground">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_delete"
+                android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="Delete" android:textColor="#FFFFFF" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

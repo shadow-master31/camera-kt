@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The preview fills the screen; the controls float over it on soft shading. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101114">
+
+    <androidx.camera.view.PreviewView android:id="@+id/preview"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#101114" />
+    <com.camerakt.app.ui.GuidesOverlay android:id="@+id/guides"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.camerakt.app.LevelOverlay android:id="@+id/level"
+        android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" />
+    <View android:id="@+id/focusRing" android:layout_width="72dp" android:layout_height="72dp"
+        android:background="@drawable/focus_ring" android:visibility="invisible" />
+    <View android:id="@+id/captureFlash" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#FFFFFF" android:alpha="0" />
+
+    <View android:layout_width="match_parent" android:layout_height="140dp"
+        android:layout_gravity="top" android:background="@drawable/scrim_top" />
+    <View android:layout_width="match_parent" android:layout_height="280dp"
+        android:layout_gravity="bottom" android:background="@drawable/scrim_bottom" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical">
+
+        <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="56dp"
+            android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="8dp" />
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <com.camerakt.app.HistogramView android:id="@+id/histogram" android:layout_width="96dp"
+                android:layout_height="48dp" android:layout_gravity="end" android:layout_margin="12dp"
+                android:visibility="gone" />
+            <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:layout_marginTop="12dp"
+                android:textColor="#FFFFFF" android:textSize="13sp"
+                android:shadowColor="#000000" android:shadowRadius="6" />
+            <TextView android:id="@+id/countdown" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:textColor="#FFFFFF" android:textSize="96sp"
+                android:shadowColor="#000000" android:shadowRadius="8" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_gravity="bottom" android:orientation="vertical" android:paddingBottom="8dp">
+                <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_marginBottom="8dp"
+                    android:orientation="vertical" android:visibility="gone" />
+                <TextView android:id="@+id/lensBadge" android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:layout_gravity="center_horizontal" android:gravity="center" android:paddingStart="16dp"
+                    android:paddingEnd="16dp" android:textColor="#FFFFFF" android:textSize="12sp" android:visibility="gone" />
+                <LinearLayout android:id="@+id/zoomRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <HorizontalScrollView android:id="@+id/modeScroll" android:layout_width="match_parent" android:layout_height="56dp"
+            android:fillViewport="true" android:scrollbars="none">
+            <LinearLayout android:id="@+id/modeRow" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" />
+        </HorizontalScrollView>
+
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="112dp"
+            android:paddingStart="32dp" android:paddingEnd="32dp">
+            <ImageButton android:id="@+id/gallery" android:layout_width="56dp" android:layout_height="56dp"
+                android:layout_centerVertical="true" android:padding="0dp" android:scaleType="centerCrop"
+                android:contentDescription="Open gallery" />
+            <FrameLayout android:layout_width="96dp" android:layout_height="96dp" android:layout_centerInParent="true">
+                <Button android:id="@+id/shutter" android:layout_width="76dp" android:layout_height="76dp"
+                    android:layout_gravity="center" android:background="@drawable/shutter_photo"
+                    android:stateListAnimator="@null" android:contentDescription="Shutter" />
+                <ProgressBar android:id="@+id/busy" android:layout_width="96dp" android:layout_height="96dp"
+                    android:indeterminateTint="#F5CE38" android:visibility="gone" />
+            </FrameLayout>
+            <ImageButton android:id="@+id/flip" android:layout_width="56dp" android:layout_height="56dp"
+                android:layout_alignParentEnd="true" android:layout_centerVertical="true"
+                android:src="@drawable/ic_flip" android:contentDescription="Switch between front and rear camera" />
+            <ImageButton android:id="@+id/pause" android:layout_width="56dp" android:layout_height="56dp"
+                android:layout_alignParentEnd="true" android:layout_centerVertical="true"
+                android:src="@drawable/ic_pause" android:contentDescription="Pause recording" android:visibility="gone" />
+        </RelativeLayout>
+    </LinearLayout>
+</FrameLayout>
