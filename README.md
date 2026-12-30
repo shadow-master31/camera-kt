@@ -2,8 +2,6 @@
 
 Camera app in Kotlin (CameraX) for the Realme 7 Pro. Android 10 or newer.
 
-**Not yet compiled or tested on a device.**
-
 ## Build and release
 The workflow in `.github/workflows/build.yml` builds `Camera.apk` and publishes it as a GitHub
 Release on every push to `main` or `master`, numbered `v1.0.<run number>`. GitHub attaches the
